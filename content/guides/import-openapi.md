@@ -18,7 +18,7 @@ Import a spec URL to turn its operations into editable requests. This walkthroug
 
 ## Run an operation
 
-1. In **Catalog API**, open **List products**. Hover over `{{baseUrl}}` in the address. It should resolve to `http://127.0.0.1:8787`, the server address from the spec. If you see a different address, check whether the active environment or **Globals** overrides `baseUrl`.
+1. Select **No environment** in the title bar to use the collection default. In **Catalog API**, open **List products** and hover over `{{baseUrl}}`. The address should resolve to `http://127.0.0.1:8787`.
 2. In **Params**, set `category` to `audio` and enable the row.
 3. Select **Send**. Expect **200 OK** and two products in the response, **Studio Headphones** and **Compact Speaker**.
 

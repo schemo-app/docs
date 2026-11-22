@@ -43,7 +43,7 @@ Publishing turns a collection into a documentation page on the web. It needs a p
 
 1. Open the collection and select **Share**.
 2. Choose **Access**: **Link only**, **Public** (listed in the catalogue and search engines), or **With a password**.
-3. Choose the **Environment** whose values fill the variables on the page. Schemo checks the requests and lists any secrets that will be left out.
+3. Choose the **Environment** for the page. Its collection overrides take priority over its shared values. Schemo checks the requests and lists any secrets that will be left out.
 4. Select **Publish**.
 
 {{< screenshot name="share-draft" alt="The Publish to the web popover with Access set to Link only and the Catalog local environment" >}}

@@ -19,12 +19,14 @@ Scripts run from the outside in: the collection's script first, then each folder
 
 | Call | Reads or writes |
 | --- | --- |
-| `pm.environment.get(name)`, `.set(name, value)`, `.has(name)` | The active environment, or the environment [pinned to the request]({{< relref "/docs/features/template-variables#pin-one-request-to-an-environment" >}}). |
+| `pm.environment.get(name)`, `.set(name, value)`, `.has(name)` | Shared variables of the active environment. |
 | `pm.globals.get(name)`, `.set(name, value)`, `.has(name)` | Workspace globals. |
-| `pm.variables.get(name)`, `.has(name)` | The value the request would resolve: environment first, then globals. |
+| `pm.variables.get(name)`, `.has(name)` | Looks in the current run, then the active environment's shared values, then globals. |
 | `pm.variables.set(name, value)` | A value for the current run only. It is gone when the run ends. |
 
 Values are stored as strings. `set` on the environment or globals changes the saved value.
+
+Request templates use their own value order, which also includes collection and folder values and environment overrides. See [Value order]({{< relref "/docs/features/template-variables#pick-the-scope" >}}).
 
 ```javascript
 const { access_token } = pm.response.json();

@@ -21,7 +21,7 @@ If the collection JSON is available at a URL, switch to **By link**, enter the U
 
 ## Import environments {#import-and-select-an-environment}
 
-Open **Import → Postman** again and choose the environment JSON. In the environment manager, review the imported variables and enter any values missing from your export. Use the environment menu in the title bar to select the imported environment. In the sample, **Catalog · Postman** defines `baseUrl` as `http://127.0.0.1:8787`.
+Open **Import → Postman** again and choose the environment JSON. Schemo creates the environment or adds missing names to the environment of the same name. Open **Manage environments…**, review the values, and fill in any missing credentials. In the sample, **Catalog · Postman** defines `baseUrl` as `http://127.0.0.1:8787`. Choose **Use** to activate it.
 
 ## Verify requests {#review-the-imported-requests}
 

@@ -39,7 +39,7 @@ Use a collection run to check several endpoints at once. In this example, both r
 
 ## Run again
 
-1. Open **Edit variables…** from the environment menu and change `category` to `audio` in the same environment.
+1. Open **Manage environments…** and change `category` to `audio` in the active environment.
 2. Return to **Catalog checks → Runs** and select **Repeat**. Turn off the **Errors** filter if it is still on.
 3. In the new run, check that **List audio products** shows **1 of 1** in **Tests** and the **Errors** count is `0`.
 

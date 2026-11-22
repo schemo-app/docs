@@ -15,7 +15,7 @@ Save [catalog.mjs]({{< relref "/" >}}examples/catalog.mjs) and [catalog-preview.
 node catalog.mjs
 ```
 
-If port 8787 is taken, start it with another port, such as `PORT=8790 node catalog.mjs`. Keep it running while you work through the examples. In Schemo, create an environment called **Catalog · local**, set `baseUrl` to `http://127.0.0.1:8787`, and select that environment. You can also paste the full address into a request.
+If port 8787 is taken, start it with another port, such as `PORT=8790 node catalog.mjs`. Keep it running while you work through the examples. In Schemo, open **Manage environments…**, create **Catalog · local**, and set `baseUrl` to `http://127.0.0.1:8787` or the port you chose. Select **Use** to activate it. You can also paste the full address into a request.
 
 ## Try the endpoints
 

@@ -12,9 +12,9 @@ The database is named `app.db`. It can hold request content, history, cookies, a
 
 ## Move collections {#move-selected-collections}
 
-1. In the source workspace, export each collection you need in **Schemo** format. This carries its saved requests, nested folders, scripts, examples, and the exported environments.
+1. In the source workspace, export each collection in **Schemo** format to carry its saved requests, folders, scripts, examples, and collection overrides. Use **Manage environments… → ⋯ → Export…** on each environment or on **Global variables** to carry shared values separately.
 2. On the destination, switch to the intended workspace and use **Import → Schemo**. Check the preview before importing.
-3. Select the imported environment, fill in any omitted secrets, and reconnect request files or local schema files if their paths differ on the new machine. Send one request with a known response to verify the move.
+3. Import shared values through **Import → Postman**. Select the environment, fill in omitted secrets, and reconnect request or schema files if their paths differ on the new machine. Send a request with a known response to verify the move.
 
 See [Import and export]({{< relref "/docs/features/import-and-export#export-a-collection" >}}) for the format selector and export options. Use the database backup below when you also need the local history, cookies, settings, or drafts.
 

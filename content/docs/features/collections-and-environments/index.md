@@ -29,26 +29,30 @@ After **Run all**, the table shows the status and time from the collection run. 
 
 ## Environment setup {#use-an-environment-variable}
 
-1. Open the environment menu in the header and create an environment named **Demo**.
-2. Add a variable named `baseUrl` with the value `https://jsonplaceholder.typicode.com`. Enable the row and select **Demo** as the active environment.
-3. In **List posts**, replace the address with the template below, save the request, and send it again.
+1. Open the title-bar environment menu and choose **Manage environments…**. You can also press **Cmd/Ctrl + E**.
+2. Select **New environment**, enter **Demo**, and press **Enter**.
+3. In the last row, enter `baseUrl` and `https://jsonplaceholder.typicode.com`. Press **Enter** to add the variable and choose **Use** to activate **Demo**.
+4. In **List posts**, set the address below, save the request, and send it.
 
    ```text
    {{baseUrl}}/posts?userId=1
    ```
 
-The request resolves to the same endpoint as before. To use the request with another API instance, create or select an environment that defines `baseUrl` for that instance.
+Select an environment in the title bar to use its values. The **In use** label in the editor marks the active environment. You can open and edit another environment while the active selection stays in use.
 
-{{< screenshot name="environment" alt="The List posts request saved under JSONPlaceholder, with a baseUrl variable in the address and the Demo environment selected" >}}
+## Edit variables {#reuse-settings}
 
-## Reuse settings
+{{< screenshot name="environment-editor" alt="The Environments window with Global variables, named environments, and the Name and Value table" >}}
 
-{{< screenshot name="environment-editor" alt="The environment manager with Catalog · local selected and the baseUrl variable visible" >}}
+- Click a **Name** or **Value** cell to edit it. **Enter** saves the edit, **Tab** moves forward, and **Escape** cancels. Clear a row's checkbox to skip it during substitution.
+- Use the lock to **Make it a secret** and the eye to show or hide the value. Search matches names and regular values. The environment table shows the search field when it has nine or more rows.
+- Use **Edit as text** to paste multiple rows as `Name: Value`, one variable per line. Use **Cmd/Ctrl + /** to disable a line. Leave a secret's displayed mask in place to keep its value.
+- Choose **Collection variables** in the left pane to open a collection's **Variables** tab filtered to the environment you are viewing. Use that tab for [collection overrides]({{< relref "/docs/features/template-variables#collection-overrides" >}}).
 
-Put environment-specific values in environments and shared defaults in collection or folder variables. Use secret variables for credentials you want masked in normal request previews. See [Local data]({{< relref "/support/local-data" >}}) for storage and export behavior.
+## Manage environments
 
-In a collection's **Variables** tab, compare **In the collection** with **Now**. The **Now** column names the active environment and highlights its overrides. Hover the token in a request to check the value that request will use.
+Drag environments in the left pane to reorder the title-bar menu. Double-click an environment's name to rename it. The **⋯** menu includes color, duplication, merging, and [file import and export]({{< relref "/docs/features/import-and-export#import-environment-variables" >}}).
 
-Use the request's environment control to [pin an environment]({{< relref "/docs/features/template-variables" >}}) when a single request needs to keep using it while the rest of the workspace switches.
-
-When the requests are ready, [run the collection]({{< relref "/docs/features/scripts-and-runs" >}}).
+- **Duplicate** makes a writable copy with the shared values, collection overrides, and secrets.
+- **Merge with** adds the source's variables and overrides to the destination and removes the source environment. The destination keeps its values for matching names.
+- **Read-only** locks the environment's values in the editor while keeping them available to requests. Choose **Allow changes** to unlock them.

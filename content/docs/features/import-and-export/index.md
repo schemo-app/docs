@@ -15,8 +15,8 @@ Open **Import** with **Cmd/Ctrl + O**, from the command palette, or from **File 
 | **Another workspace** | Collections selected in Schemo | Copies the selected collections from another workspace into the active one. |
 | **Published page** | Page URL | Recreates a collection someone [published with Schemo Cloud]({{< relref "/docs/integrations/cloud#publish-a-collection" >}}) from the requests and variables on the page. |
 | **Schemo** | JSON file | Restores the saved collections and environments in a Schemo export. |
-| **Postman** | JSON file or link | Reads v2.0 and v2.1 collections and Postman environment exports. See [Migrate from Postman]({{< relref "/guides/migrate-from-postman" >}}). |
-| **Insomnia** | JSON file | Reads collections and environments from an Insomnia v4 export. |
+| **Postman** | JSON file or link | Reads v2.0 and v2.1 collections, environments, and globals. See [Migrate from Postman]({{< relref "/guides/migrate-from-postman" >}}). |
+| **Insomnia** | JSON or YAML file | Reads Insomnia v4 and v5 exports. Base values become collection defaults and named sub-environments supply collection overrides. |
 | **OpenAPI** | YAML or JSON file or link | Creates a collection from Swagger 2.0 or OpenAPI 3.0 or 3.1, with requests for its operations. |
 | **HAR** | HAR file | Recreates the recorded requests as editable requests. Use the original recording to review past responses and timings. |
 | **cURL** | Pasted commands | Creates requests from one or more `curl` commands. |
@@ -29,9 +29,11 @@ OpenAPI import reads parameters, supported authorization, and request bodies whe
 
 **Where** controls where collections appear in the active workspace. Choose **New collection** to add them at the top level, or choose an existing collection or folder to nest the imported collections under it. When copying from **Another workspace**, the top-level choice is **As separate collections**. The import button shows how many requests will be added when importing a file, link, or pasted command.
 
+Imports match named environments without regard to case or surrounding spaces. Schemo adds missing names and keeps existing values in each set. It creates an environment if no match exists and uses a separate environment with an **(import)** suffix for a read-only match.
+
 ## Before you send
 
-- Check the active environment and the resolved API address. OpenAPI import creates a `baseUrl` variable under the imported collection's **Variables**. Fill it in if the spec leaves the server address open. An environment or global variable of the same name can override this collection value.
+- Check the active environment and hover over `{{baseUrl}}` to verify the address. OpenAPI uses the first server for the collection default. Additional usable servers supply `baseUrl` overrides in named environments. Fill in the collection default if the spec leaves its address open.
 - Fill in required values in **Params**, including any [path parameters]({{< relref "/docs/protocols/http#fill-a-path-parameter" >}}).
 - Review **Authorization** and fill in redacted secrets or missing credentials.
 - Re-select upload files and local schemas if their saved paths are unavailable on this machine.
@@ -48,13 +50,13 @@ Open the collection's menu and choose **Export**, or press **Cmd/Ctrl + Shift + 
 
 | Format | Use it to |
 | --- | --- |
-| **Schemo** (`.json`) | Keep everything Schemo stores: scripts, examples, descriptions, and other protocols. |
+| **Schemo** (`.json`) | Move saved requests, folders, scripts, examples, descriptions, and the collection's environment overrides. |
 | **Postman** (`.json`) | Open the collection in Postman. |
 | **OpenAPI 3.1** (`.yaml`) | Describe the API for other tools. |
 | **Insomnia** (`.json`) | Open the collection in Insomnia. |
 | **cURL** (text) | Get one command per request. |
 
-Choose **Copy** to put the export on the clipboard or **Save…** to write a file. Secret values are left out unless you select **Include secret values**. Review a file that includes secrets before you share it.
+Choose **Copy** to put the export on the clipboard or **Save…** to write a file. **Include secret values** is off by default. Use the environment manager to export shared environment values or workspace globals separately.
 
 ## Copy one request
 
@@ -64,17 +66,21 @@ Schemo lists any omissions after copying. An unresolved variable stays as `{{nam
 
 File contents stay on disk. For a **Binary file** body, cURL and PowerShell refer to the local file by path. For **Form data** with a file, cURL and HTTPie include the text fields and the file path. Update the path if you run the command on another machine. If the chosen format omits the upload, use one of these formats or add the upload to the generated code.
 
-## Import .env {#import-environment-variables}
+## Import variables {#import-environment-variables}
 
-1. Open the environment menu in the header and choose **Edit variables…**.
-2. Select an environment, or select **Globals** to make the values available across the workspace.
-3. Choose **Import .env → Choose file…**. Save these lines in a `.env` file to try the import with the [Catalog API]({{< relref "/guides/catalog-api" >}}).
+1. Open **Manage environments…** and select a writable environment or **Global variables**.
+2. Choose **⋯ → Import…** and pick a file. The manager reads `.env` files, Postman Environment and Globals files, and variable values from Schemo and Insomnia exports.
+3. Review the added rows. The import adds missing names and keeps values already in the selected table.
 
-   ```dotenv
-   baseUrl=http://127.0.0.1:8787
-   API_KEY=catalog-demo
-   ```
+To try it with the Catalog API, save these lines in a `catalog.env` file and import it into a new environment.
 
-Schemo replaces matching keys in the selected scope and keeps the other variables. Full-line comments are skipped. Names containing `TOKEN`, `SECRET`, `PASSWORD`, `KEY`, or `AUTH` are imported as secrets. After importing into a named environment, select it in the header to use its values.
+```dotenv
+baseUrl=http://127.0.0.1:8787
+API_KEY=catalog-demo
+```
 
-To verify the import, send `GET {{baseUrl}}/account` with the header `X-API-Key: {{API_KEY}}`. The Catalog API returns **200 OK**. See [Variables and environment overrides]({{< relref "/docs/features/template-variables" >}}) for how Schemo resolves both values.
+Names containing `TOKEN`, `SECRET`, `PASSWORD`, `KEY`, or `AUTH` are imported from `.env` as secrets. Select **Use** and send `GET {{baseUrl}}/account` with the header `X-API-Key: {{API_KEY}}`. Expect **200 OK** from the [Catalog API]({{< relref "/guides/catalog-api" >}}).
+
+## Export variables
+
+Open an environment or **Global variables** and choose **⋯ → Export…**. Schemo writes the current table as a Postman Environment or Globals JSON file. Secret rows retain their names and types with empty values. Collection overrides travel with the collection in Schemo format.

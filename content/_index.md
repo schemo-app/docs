@@ -2,8 +2,8 @@
 title: Schemo documentation
 description: Send requests, explore responses, and test your APIs. Learn the essentials or jump straight to what you need.
 start_here:
-  - { path: /docs/getting-started/quick-start, label: Quick start }
   - { path: /docs/getting-started/installation, label: Installation }
+  - { path: /docs/getting-started/quick-start, label: Quick start }
   - { path: /guides/migrate-from-postman, label: Migrate from Postman }
 visual_topics: [requests, responses, automate, share]
 home_guides:

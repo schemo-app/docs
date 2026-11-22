@@ -72,7 +72,7 @@ For an object or array, Node details lists its members and adds actions under **
 A value saved with **Update on send** becomes a capture: Schemo reads it again every time the source request runs. Use it to pass a token or an ID from one request to the next.
 
 1. Send **Get an access token**, select `access_token`, and choose **Save to a variable**.
-2. Name it `accessToken` and choose where it goes: the active environment or **Globals**. Schemo marks a token as **Secret** by default, which masks it in the interface and leaves it out of exports.
+2. Name it `accessToken` and choose the active environment or **Globals**. The environment option saves a shared value in that environment. Schemo marks a token as **Secret** by default to mask it in the interface.
 3. Keep **Update on send** selected and choose **Save**.
 4. In **Read order**, open **Authorization**, choose **Bearer token**, and enter `{{accessToken}}`. Send it and the API returns the order.
 
