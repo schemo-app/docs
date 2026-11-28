@@ -1,7 +1,14 @@
 <header class="docs-header">
   <div class="docs-header-inner">
     <a class="docs-brand" href="{{ site.Home.RelPermalink }}" aria-label="Schemo Docs home">
-      <img src="{{ "images/schemo.svg" | relURL }}" alt="" width="28" height="28">
+      <svg viewBox="100 100 824 824" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="brand-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a6cff"/><stop offset="1" stop-color="#3a2bd1"/></linearGradient>
+          <clipPath id="brand-clip"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath>
+        </defs>
+        <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#brand-fill)"/>
+        <g clip-path="url(#brand-clip)"><path d="M512 -78A300 300 0 0 0 512 522Z" fill="#fff"/><path d="M512 522A300 300 0 0 1 512 1122Z" fill="#ffb08a"/></g>
+      </svg>
       <span>Schemo</span><span class="docs-brand-context">Docs</span>
     </a>
     <div class="docs-search">{{ partial "components/search-trigger.html" (dict) }}</div>
