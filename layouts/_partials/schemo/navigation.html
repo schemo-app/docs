@@ -2,10 +2,15 @@
 {{- if .IsHome }}{{ $area = site.GetPage "/docs" }}{{ end -}}
 <nav class="docs-nav" aria-label="{{ $area.LinkTitle }} pages">
   <div class="docs-nav-sections">
-    <a href="{{ site.Home.RelPermalink }}"{{ if or .IsHome (eq .Section "docs") }} class="is-active"{{ end }}{{ if .IsHome }} aria-current="page"{{ end }}>Documentation</a>
-    {{ range slice "/guides" "/support" }}
-      {{ with site.GetPage . }}
-        <a href="{{ .RelPermalink }}"{{ if eq . $.FirstSection }} class="is-active"{{ end }}{{ if $.Eq . }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a>
+    <a href="{{ site.Home.RelPermalink }}"{{ if or .IsHome (eq .Section "docs") }} class="is-active"{{ end }}{{ if .IsHome }} aria-current="page"{{ end }}>
+      <span class="docs-nav-icon">{{ partial "schemo/icon.html" "book-open" }}</span>Documentation
+    </a>
+    {{ range slice (dict "path" "/guides" "icon" "circle-check") (dict "path" "/support" "icon" "circle-question-mark") }}
+      {{ $icon := .icon }}
+      {{ with site.GetPage .path }}
+        <a href="{{ .RelPermalink }}"{{ if eq . $.FirstSection }} class="is-active"{{ end }}{{ if $.Eq . }} aria-current="page"{{ end }}>
+          <span class="docs-nav-icon">{{ partial "schemo/icon.html" $icon }}</span>{{ .LinkTitle }}
+        </a>
       {{ end }}
     {{ end }}
   </div>
