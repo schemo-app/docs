@@ -35,5 +35,9 @@ params:
   description: Learn to send requests, inspect responses, and test APIs in the Schemo desktop app.
   repositoryURL: https://github.com/schemo-app/schemo
   downloadURL: https://github.com/schemo-app/schemo/releases/latest
+  installers:
+    windows: schemo-windows-amd64-installer.exe
+    macos: schemo-darwin-universal.dmg
+    linux: schemo-linux-amd64.deb
   theme:
     default: system

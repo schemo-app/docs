@@ -15,7 +15,13 @@
     <div class="docs-header-actions">
       <a class="docs-icon-button" href="{{ site.Params.repositoryURL }}" aria-label="Schemo on GitHub" title="Schemo on GitHub">{{ partial "schemo/icon.html" "github" }}</a>
       {{ partial "theme-toggle.html" (dict "hideLabel" true "iconHeight" 18 "location" "top" "class" "docs-icon-button") }}
-      <a class="docs-download" href="{{ site.Params.downloadURL }}" aria-label="Download Schemo">{{ partial "schemo/icon.html" "download" }} <span>Download</span></a>
+      {{- /* Without a recognised desktop platform the button stays on the releases page. */}}
+      <a class="docs-download" href="{{ site.Params.downloadURL }}"{{ range $platform, $file := site.Params.installers }} data-{{ $platform }}="{{ site.Params.downloadURL }}/download/{{ $file }}"{{ end }}>
+        {{- range $platform, $_ := site.Params.installers }}
+          <span data-platform="{{ $platform }}" hidden>{{ partial "schemo/icon.html" $platform }}</span>
+        {{- end }}
+        Download
+      </a>
     </div>
   </div>
 </header>

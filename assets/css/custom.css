@@ -50,13 +50,20 @@
 }
 .schemo-docs:has(.is-home) { background: radial-gradient(1200px 520px at 50% -80px, var(--glow), transparent 70%) no-repeat, var(--canvas); }
 .schemo-docs :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+/* The open search dialog already shows where typing goes; a ring would frame the bare input inside it. */
+.schemo-docs .hextra-search-input:focus-visible { outline: none; }
 .schemo-docs :target { scroll-margin-top: calc(var(--header-height) + 28px); }
 .docs-prose [data-hextra-search-id] > span[id] { margin-top: 0; }
 .skip-link { position: fixed; z-index: 50; top: 10px; left: 10px; padding: 8px 14px; border-radius: 999px; background: var(--accent-wash); transform: translateY(-150%); }
 .skip-link:focus { transform: none; }
 
 /* A shared frame keeps search, navigation and reading in the same place. */
-.docs-header { position: sticky; z-index: 10; top: 0; background: var(--header); box-shadow: 0 1px 0 var(--line); backdrop-filter: blur(16px) saturate(160%); -webkit-backdrop-filter: blur(16px) saturate(160%); }
+.docs-header { position: sticky; z-index: 10; top: 0; box-shadow: 0 1px 0 var(--line); }
+/* The blur sits on a pseudo-element: a backdrop filter on the header itself would anchor Hextra's fixed theme menu to the header and push it off screen. */
+.docs-header::before { position: absolute; z-index: -1; inset: 0; content: ""; background: var(--header); backdrop-filter: blur(16px) saturate(160%); -webkit-backdrop-filter: blur(16px) saturate(160%); }
+.docs-header .hextra-theme-toggle-options { padding: 4px; border: 0; border-radius: 12px; background: var(--surface); box-shadow: 0 0 0 1px var(--line), 0 16px 40px -12px var(--shadow); }
+.docs-header .hextra-theme-toggle-options button { padding-block: 6px; border-radius: 8px; color: var(--text); }
+.docs-header .hextra-theme-toggle-options button:hover { background: var(--hover); color: var(--ink); }
 .docs-header-inner, .docs-shell { max-width: 1440px; margin-inline: auto; padding-inline: var(--page-padding); }
 .docs-header-inner { display: grid; grid-template-columns: var(--rail-width) minmax(0, 1fr) auto; gap: var(--page-gap); align-items: center; min-height: var(--header-height); }
 .docs-brand { display: inline-flex; align-items: center; gap: 11px; width: fit-content; font-size: 17px; font-weight: 500; letter-spacing: -0.01em; }
@@ -68,13 +75,12 @@
 .docs-search .hextra-search-trigger-kbd { border-radius: 999px; }
 .docs-search .hextra-search-trigger-kbd { margin-left: auto; }
 .docs-header-actions { display: flex; align-items: center; gap: 4px; }
-.docs-icon-button, .docs-download { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; border-radius: 999px; color: var(--muted); transition: color .15s ease, background .15s ease; }
-.docs-icon-button { width: 34px; }
-.docs-download { gap: 8px; margin-left: 12px; padding-inline: 16px; background: var(--button); color: var(--button-ink); font-size: 14px; font-weight: 500; white-space: nowrap; }
+.docs-icon-button { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 999px; color: var(--muted); transition: color .15s ease, background .15s ease; }
 .docs-icon-button svg { width: 16px; height: 16px; }
-.docs-download svg { width: 14px; height: 14px; }
 .docs-icon-button:hover { color: var(--ink); background: var(--hover); }
+.docs-download { display: flex; align-items: center; gap: 8px; height: 34px; margin-left: 12px; padding: 0 16px; border-radius: 999px; background: var(--button); color: var(--button-ink); font-size: 14px; font-weight: 500; white-space: nowrap; transition: background .15s ease; }
 .docs-download:hover { background: var(--button-hover); }
+.docs-download svg { display: block; width: 14px; height: 14px; }
 .docs-shell { display: grid; grid-template-columns: var(--rail-width) minmax(0, 1fr) var(--outline-width); align-items: start; gap: var(--page-gap); }
 .docs-sidebar, .docs-outline { position: sticky; top: var(--header-height); max-height: calc(100dvh - var(--header-height)); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
 .docs-sidebar { padding: 28px 12px 40px 0; }
@@ -238,8 +244,7 @@
     .docs-search .hextra-search-trigger { min-height: 34px; justify-content: center; padding: 0; background: transparent; box-shadow: none; }
     .docs-header-inner { gap: 8px; }
     .docs-header-actions { gap: 0; }
-    .docs-download { margin-left: 4px; width: 34px; padding-inline: 0; }
-    .docs-download span { display: none; }
+    .docs-download { margin-left: 6px; }
     .docs-visual-grid, .docs-home-guide-list, .docs-topics { grid-template-columns: 1fr; }
     .docs-home-guide-list { gap: 22px; }
     .docs-start, .docs-protocol-links { gap: 12px 18px; }

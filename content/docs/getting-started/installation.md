@@ -4,7 +4,7 @@ weight: 1
 description: Install Schemo on macOS, Windows, or Linux.
 ---
 
-Download the package for your platform from [Schemo Releases](https://github.com/schemo-app/schemo/releases/latest). This documentation covers Schemo **0.5.0**.
+Download the package for your platform from [Schemo Releases](https://github.com/schemo-app/schemo/releases/latest).
 
 ## macOS
 
