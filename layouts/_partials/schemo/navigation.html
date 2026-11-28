@@ -1,5 +1,5 @@
 {{- $area := .FirstSection -}}
-{{- if .IsHome }}{{ $area = site.GetPage "/docs" }}{{ end -}}
+{{- if or .IsHome (eq .Kind "404") }}{{ $area = site.GetPage "/docs" }}{{ end -}}
 <nav class="docs-nav" aria-label="{{ $area.LinkTitle }} pages">
   <div class="docs-nav-sections">
     <a href="{{ site.Home.RelPermalink }}"{{ if or .IsHome (eq .Section "docs") }} class="is-active"{{ end }}{{ if .IsHome }} aria-current="page"{{ end }}>

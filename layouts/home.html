@@ -1,7 +1,9 @@
 {{ define "main" }}
   <main id="content" class="docs-main docs-home" tabindex="-1">
     <header class="docs-title docs-home-title">
-      <h1>{{ .Title }}</h1>
+      {{- $title := .Title | htmlEscape }}
+      {{- with .Params.title_highlight }}{{ $title = replace $title . (printf `<span class="docs-shine">%s</span>` .) }}{{ end }}
+      <h1>{{ $title | safeHTML }}</h1>
       {{ with .Description }}<p>{{ . }}</p>{{ end }}
     </header>
     <div class="docs-home-content">

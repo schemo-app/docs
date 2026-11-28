@@ -1,8 +1,5 @@
 // The header button links straight to this computer's installer, as on schemo.app.
 document.addEventListener('DOMContentLoaded', () => {
-    const link = document.querySelector('.docs-download');
-    const names = { windows: 'Windows', macos: 'macOS', linux: 'Linux' };
-
     const desktop = () => {
         const platform = (navigator.userAgentData?.platform || navigator.platform || '').toLowerCase();
         // iPadOS reports a Mac platform, so touch support tells it apart.
@@ -20,12 +17,13 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const detected = desktop();
-    const installer = detected && link?.dataset[detected];
-    if (!installer) {
+    const link = document.querySelector('.docs-download');
+    const icon = detected && link?.querySelector(`[data-platform="${detected}"]`);
+    if (!icon) {
         return;
     }
 
-    link.href = installer;
-    link.title = `Download for ${names[detected]}`;
-    link.querySelector(`[data-platform="${detected}"]`).hidden = false;
+    link.href = link.dataset[detected];
+    link.title = `Download for ${icon.dataset.name}`;
+    icon.hidden = false;
 });

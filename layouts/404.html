@@ -1,0 +1,15 @@
+{{ define "main" }}
+  <main id="content" class="docs-main docs-not-found" tabindex="-1">
+    <header class="docs-title">
+      <h1>Page not found</h1>
+      <p>The page may have moved or been renamed. Search with <kbd>Ctrl K</kbd> or continue from one of these pages.</p>
+    </header>
+    <nav class="docs-start" aria-label="Suggested pages">
+      <span>Continue from</span>
+      <a href="{{ site.Home.RelPermalink }}">Documentation {{ partial "schemo/icon.html" "arrow-right" }}</a>
+      {{ range slice "/docs/getting-started/quick-start" "/guides" "/support" }}
+        {{ with site.GetPage . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }} {{ partial "schemo/icon.html" "arrow-right" }}</a>{{ else }}{{ errorf "Missing page %s" . }}{{ end }}
+      {{ end }}
+    </nav>
+  </main>
+{{ end }}

@@ -1,5 +1,6 @@
 ---
 title: Schemo documentation
+title_highlight: documentation
 description: Send requests, explore responses, and test your APIs. Learn the essentials or jump straight to what you need.
 start_here:
   - { path: /docs/getting-started/installation, label: Installation }
