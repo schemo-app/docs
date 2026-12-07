@@ -23,3 +23,5 @@ Import a spec URL to turn its operations into editable requests. This walkthroug
 3. Select **Send**. Expect **200 OK** and two products in the response, **Studio Headphones** and **Compact Speaker**.
 
 When importing your own API, use the URL of its YAML or JSON spec. See [Import and export]({{< relref "/docs/features/import-and-export#before-you-send" >}}) for what to check before sending a generated request.
+
+When a new revision is available, follow [Update a collection from OpenAPI]({{< relref "/guides/update-from-openapi" >}}) to review the changes and keep your local edits.

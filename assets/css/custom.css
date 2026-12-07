@@ -224,7 +224,7 @@ html.dark { scrollbar-color: rgba(255, 255, 255, 0.16) transparent; }
 .docs-visual-copy small { display: block; margin-top: 5px; color: var(--muted); font-size: 14px; line-height: 1.6; }
 .docs-visual-copy > svg { width: 16px; height: 16px; margin-top: 5px; color: var(--muted); }
 .docs-visual-card:hover strong, .docs-guide-tracks a:hover { color: var(--accent); }
-.docs-guide-tracks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-block: 28px 36px; }
+.docs-guide-tracks { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: 16px; margin-block: 28px 36px; }
 .docs-guide-tracks .docs-visual-frame { padding: 10px; border-radius: 12px; }
 .docs-guide-tracks a > span:last-child { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; font-size: 13px; font-weight: 500; }
 .docs-guide-tracks svg { width: 13px; height: 13px; }

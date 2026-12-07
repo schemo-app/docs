@@ -60,6 +60,8 @@ Check these values when Schemo and another client get different responses from t
 | **Custom** | Uses the proxy you enter. |
 | **Off** | Sends every request directly and ignores the environment variables. |
 
+Select **Proxy** in the status bar to switch modes while you work. If you choose **Custom** before setting an address, Schemo opens this settings page.
+
 In **Custom** mode, choose `http`, `https`, or `socks5` and enter the host and port, or paste a whole address such as `http://user@proxy.example.com:3128`. Turn on **Authentication** if the proxy asks for a username and password. Under **Bypass**, add hostnames, patterns such as `*.internal`, or subnets that should go directly.
 
 Use **Test the connection** to open a tunnel through the proxy to a destination you choose. Schemo reports the time it took, or whether the proxy asked for credentials or refused the tunnel.

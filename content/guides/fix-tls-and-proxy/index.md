@@ -16,7 +16,7 @@ Send the request and read the connection message. Note the host and port in the 
 
 ## Test the proxy
 
-1. Open **Settings → Proxy**. Check whether Schemo is using **System**, **Custom**, or **Off**. In **System** mode, check the detected environment variables. See the [proxy settings reference]({{< relref "/support/settings#proxy" >}}) for when changes take effect.
+1. Select **Proxy** in the status bar to check whether Schemo is using **System**, **Custom**, or **Off**. Choose **Proxy settings…** to see the configuration. In **System** mode, check the detected environment variables. See the [proxy settings reference]({{< relref "/support/settings#proxy" >}}) for when changes take effect.
 2. In **Custom** mode, check the proxy address and the **Bypass** list. Under **Tunnel destination**, enter the API host and port, such as `api.example.com:443`.
 3. Select **Test the connection**. If the proxy asks for a username and password, fill in **Authentication** and test again. If it refuses the tunnel, check whether the proxy allows that destination.
 

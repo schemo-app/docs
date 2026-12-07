@@ -44,6 +44,6 @@ The status, duration, and size appear on the right of the response tabs. The ico
 | **Capture** | Open captured requests. While Schemo Bridge is connected, it shows how many tabs are recorded, and the button beside it pauses or resumes recording. |
 | Workspace | Manage workspaces. It shows whether the workspace is **local only** or **synced**. |
 | **MCP** | Open the MCP settings. It shows whether the server is on and how many agents are connected. |
-| **History** | The number of records the workspace keeps. |
+| **Proxy** | Switch between **System**, **Custom**, and **Off**, or open [proxy settings]({{< relref "/support/settings#proxy" >}}). |
 
 When an update is ready, the status bar also shows the new version. Select it to install the update.

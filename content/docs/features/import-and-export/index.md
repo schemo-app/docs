@@ -33,6 +33,20 @@ OpenAPI import reads parameters, supported authorization, and request bodies whe
 
 Imports match named environments without regard to case or surrounding spaces. Schemo adds missing names and keeps existing values in each set. It creates an environment if no match exists and uses a separate environment with an **(import)** suffix for a read-only match.
 
+## Update from OpenAPI
+
+Open a collection's menu and choose **Update**. Schemo reads the linked file or URL. Choose a source if the collection has none, or select **Replace** to review a different source.
+
+**Changes** lists affected requests, collection settings, and environments. Clear a row to skip it and expand a row to inspect the differences. For a conflict, choose **Mine** to keep your edit or **From the file** to take the spec's value. **All conflicts** applies that choice across the review. Other changes in a selected row can still be applied. Save open request edits before selecting **Update**.
+
+Follow [Update a collection from OpenAPI]({{< relref "/guides/update-from-openapi" >}}) to accept a new parameter while keeping your request name.
+
+## Imported fields
+
+Open **Params** or **Headers** on an imported request to read the descriptions alongside the values. When the spec describes a response, open the imported example and select **Fields** to read its status description and schema. **Body** shows the example payload.
+
+OpenAPI tags group requests in folders. When the document declares a tag order, Schemo uses that order in the collection.
+
 ## Before you send
 
 - Check the active environment and hover over `{{baseUrl}}` to verify the address. OpenAPI uses the first server for the collection default. Additional usable servers supply `baseUrl` overrides in named environments. Fill in the collection default if the spec leaves its address open.

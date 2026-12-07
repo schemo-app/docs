@@ -133,7 +133,7 @@ function jsonApiProduct(product) {
     };
 }
 
-function openApi(origin) {
+function openApi(origin, revised = false) {
     const product = {
         type: 'object',
         required: ['name', 'category', 'price'],
@@ -146,9 +146,23 @@ function openApi(origin) {
         },
     };
     const ok = (description, schema) => ({ description, content: { 'application/json': { schema } } });
+    const filters = [{
+        name: 'category', in: 'query', description: 'Filter products by category.',
+        schema: { type: 'string', example: 'audio' },
+    }];
+    if (revised) {
+        filters.push({
+            name: 'limit', in: 'query', description: 'Maximum number of products to return.',
+            schema: { type: 'integer', minimum: 1, example: 1 },
+        });
+    }
     return {
         openapi: '3.1.0',
-        info: { title: 'Catalog API', version: '1.0.0', description: 'The local demo API from the Schemo documentation.' },
+        info: {
+            title: 'Catalog API',
+            version: revised ? '1.1.0' : '1.0.0',
+            description: 'The local demo API from the Schemo documentation.',
+        },
         servers: [{ url: origin }],
         components: {
             schemas: { Product: product },
@@ -160,8 +174,8 @@ function openApi(origin) {
         paths: {
             '/products': {
                 get: {
-                    summary: 'List products',
-                    parameters: [{ name: 'category', in: 'query', schema: { type: 'string', example: 'audio' } }],
+                    summary: revised ? 'Browse products' : 'List products',
+                    parameters: filters,
                     responses: { 200: ok('Products in the category', { type: 'array', items: { $ref: '#/components/schemas/Product' } }) },
                 },
                 post: {
@@ -438,8 +452,8 @@ function runGraph({ query, variables, operationName }) {
 const server = createServer(async (request, response) => {
     const { pathname, searchParams } = new URL(request.url, 'http://127.0.0.1:8787');
 
-    if (request.method === 'GET' && pathname === '/openapi.json') {
-        return json(response, 200, openApi('http://' + request.headers.host));
+    if (request.method === 'GET' && (pathname === '/openapi.json' || pathname === '/openapi-next.json')) {
+        return json(response, 200, openApi('http://' + request.headers.host, pathname === '/openapi-next.json'));
     }
 
     if (request.method === 'POST' && pathname === '/graphql') {
@@ -455,7 +469,8 @@ const server = createServer(async (request, response) => {
     if (request.method === 'GET' && pathname === '/products') {
         const category = searchParams.get('category');
         const filtered = category ? products.filter(product => product.category === category) : products;
-        return json(response, 200, filtered);
+        const limit = Number(searchParams.get('limit'));
+        return json(response, 200, Number.isInteger(limit) && limit > 0 ? filtered.slice(0, limit) : filtered);
     }
 
     const productId = /^\/products\/([^/]+)$/.exec(pathname)?.[1];
@@ -467,9 +482,23 @@ const server = createServer(async (request, response) => {
     }
 
     if (request.method === 'GET' && pathname === '/inventory') {
+        const pageSize = 2;
+        const last = Math.ceil(products.length / pageSize);
+        const page = Number(searchParams.get('page[number]'));
+        const paged = Number.isInteger(page) && page >= 1 && page <= last;
+        const link = number => `http://${request.headers.host}/inventory?page%5Bnumber%5D=${number}`;
+        const current = paged ? products.slice((page - 1) * pageSize, page * pageSize) : products;
         return json(response, 200, {
-            data: products.map(jsonApiProduct),
+            data: current.map(jsonApiProduct),
             included: categories.map(({ id, name }) => ({ type: 'categories', id, attributes: { name } })),
+            ...(paged && {
+                links: {
+                    first: link(1),
+                    prev: page > 1 ? link(page - 1) : null,
+                    next: page < last ? link(page + 1) : null,
+                    last: link(last),
+                },
+            }),
         }, { 'Content-Type': 'application/vnd.api+json' });
     }
 

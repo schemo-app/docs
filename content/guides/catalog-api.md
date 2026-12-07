@@ -26,6 +26,7 @@ If port 8787 is taken, start it with another port, such as `PORT=8790 node catal
 | POST | `{{baseUrl}}/products` | Send a [JSON body]({{< relref "/docs/features/request-body#try-a-json-body" >}}) and check for **201 Created**. |
 | POST | `{{baseUrl}}/attachments` | [Upload an image and a label]({{< relref "/guides/upload-a-file" >}}) and confirm the received byte count. |
 | GET | `{{baseUrl}}/inventory` | Follow a [JSON:API relationship]({{< relref "/docs/features/response-inspector#follow-jsonapi-relationships" >}}). |
+| GET | `{{baseUrl}}/inventory?page%5Bnumber%5D=1` | [Follow the links]({{< relref "/docs/features/response-inspector#follow-jsonapi-pages" >}}) in a paginated JSON:API response. |
 | GET | `{{baseUrl}}/session` | Inspect a [session cookie]({{< relref "/docs/features/cookies" >}}). |
 | GET | `{{baseUrl}}/account` | Send an [API key]({{< relref "/docs/features/authorization#try-an-api-key" >}}). |
 | SSE | `{{baseUrl}}/events` | Watch [stock updates]({{< relref "/docs/protocols/sse" >}}) arrive one at a time. |
@@ -36,6 +37,7 @@ If port 8787 is taken, start it with another port, such as `PORT=8790 node catal
 | GET | `{{baseUrl}}/products.xml` | Read an XML response. |
 | GET | `{{baseUrl}}/slow` | Wait 1.5 seconds and find the call with the [Slow filter]({{< relref "/docs/features/history-and-transfer#find-a-previous-request" >}}). |
 | GET | `{{baseUrl}}/openapi.json` | [Import the API]({{< relref "/guides/import-openapi" >}}) as a collection. |
+| GET | `{{baseUrl}}/openapi-next.json` | [Review and apply a spec revision]({{< relref "/guides/update-from-openapi" >}}). |
 
 The POST example returns the new product in its response. The list endpoint continues to serve the original five products.
 

@@ -35,6 +35,12 @@ Send `GET http://127.0.0.1:8787/inventory` with the [Catalog API]({{< relref "/g
 
 {{< screenshot name="json-api" alt="Schemo grouping JSON:API products under DATA and their categories under INCLUDED" >}}
 
+## Follow JSON:API pages
+
+When a JSON:API response provides pagination links, the arrows above **Tree** let you go to **First**, **Previous**, **Next**, or **Last** from an unsaved HTTP request. Schemo sends a GET request to the selected page and shows the response in the same tab.
+
+With the [Catalog API]({{< relref "/guides/catalog-api" >}}) running, open a new HTTP tab and send `GET http://127.0.0.1:8787/inventory?page%5Bnumber%5D=1`. Select **Next** to move from the audio products to **Desk Lamp** and **Notebook Stand** on page 2.
+
 ## Copy a resource map
 
 For a JSON:API response, switch to **Map** and open **Copy** in the response tab row. Choose **Mermaid (erDiagram)** to paste the relationships into Markdown or documentation, **Graphviz DOT** for Graphviz, or **JSON** for a list of resource types, attributes, and relationships. The map describes the resources seen in the response.

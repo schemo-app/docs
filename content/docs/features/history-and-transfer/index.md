@@ -4,7 +4,7 @@ weight: 6
 description: Find a request you sent, filter failures and slow calls, and repeat or reopen an exchange.
 ---
 
-Schemo records every exchange: requests you send, requests a collection run sends, captures from the browser, and calls made by an MCP agent. Open **History** in the sidebar or press **Cmd/Ctrl + Y**. The status bar shows how many records the workspace keeps.
+Schemo records requests you send, requests from collection runs, captures from the browser, and calls made by an MCP agent. Open **History** in the sidebar or press **Cmd/Ctrl + Y**.
 
 {{< screenshot name="catalog-history" alt="History showing completed Catalog API calls with methods, statuses, response sizes, and an SSE event count" >}}
 

@@ -52,6 +52,14 @@ The button now reads **Published**. Its popover shows the page address with a co
 
 {{< screenshot name="share-published" alt="The Published popover with the page address, Open page, Access, and Publication settings" >}}
 
+## Read a published page
+
+Use the sidebar or page search to find a request. The page shows its parameters and available examples, with a copy button for the request sample. For supported HTTP requests, **Try it** lets readers edit inputs and send the request from their browser with their own bearer token. The API must allow requests from the page's origin.
+
+**Open in Schemo** opens the collection import dialog in the desktop app. The adjacent download menu offers a Schemo snapshot. Collections containing only HTTP requests also offer OpenAPI and Postman downloads.
+
+Follow [Share a collection someone can run]({{< relref "/guides/share-a-collection" >}}) to publish a staging request and try it from the reader's side.
+
 ## Page updates {#keep-a-page-up-to-date}
 
 Open **Publications** in the sidebar and select a collection in the header. **Summary** shows the page link, views, readers, imports, **Try it** runs, and the most opened requests. Use **7 days**, **30 days**, or **Year** to change the reporting period.

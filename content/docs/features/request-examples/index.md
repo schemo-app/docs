@@ -17,6 +17,17 @@ Select **Markdown source** beside the pencil to edit or paste Markdown directly.
 
 {{< screenshot name="description-markdown" alt="Markdown source for the same request description with a heading, list, and table" >}}
 
+## Callouts
+
+Add a callout in **Markdown source** when a detail needs to stand out. Start a block quote with `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]`, or `[!CAUTION]`.
+
+```markdown
+> [!TIP]
+> Use the audio category to get a short list of products.
+```
+
+The callout appears in the rendered description and when you publish the collection with descriptions enabled.
+
 ## Keep a response
 
 1. Send the saved request.
