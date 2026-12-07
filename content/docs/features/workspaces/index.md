@@ -18,18 +18,18 @@ Use **Personal** for requests and environments you manage yourself. Use **Team**
 
 1. Open the workspace menu and choose **New workspace…**.
 2. Enter a name, pick a colour, and choose **Team**.
-3. Under **Members**, add an invitation row. Enter an email and choose a role, or use the organisation's default. Add more rows for additional people.
+3. Under **Members**, choose a role and enter an email address in the invitation field. Press **Enter** to add it to the list. To invite several people with the same role, enter their addresses separated by commas.
 4. Select **Create workspace**. Schemo creates the workspace and sends the invitations.
 
 {{< screenshot name="team-create" alt="The new team workspace form with two test email addresses ready to invite" >}}
 
 ## Manage invitations {#review-members-and-invitations}
 
-Open the workspace menu, choose **Manage…**, and select the team workspace. **Your role** shows which changes you can make. In **Members**, you can see who has joined and which invitations still await a response.
+Open the workspace menu, choose **Manage…**, and select the team workspace. **Your role** shows which changes you can make. Under **Members**, select **Manage** to see who has joined and which invitations still await a response. Use **Find by name or email** to narrow the list.
 
 {{< screenshot name="team-invitations" alt="The Platform team workspace showing its owner and two pending invitations" >}}
 
-With permission to manage the team, you can change a member's role, remove a member, or revoke an invitation before it is accepted. To invite someone from this screen, add an invitation row, fill in the email and role, and press **Enter**. Someone with read-only access can browse and send saved requests. Changes to collections, environments, and cookies require write access.
+With permission to manage the team, you can change a member's role, remove a member, or revoke an invitation before it is accepted. To invite someone from this screen, choose a role, enter their email address in the invitation field, and press **Enter**. Someone with read-only access can browse and send saved requests. Changes to collections, environments, and cookies require write access.
 
 ## Leave or delete
 

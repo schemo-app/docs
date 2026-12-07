@@ -8,14 +8,14 @@ Schemo works without an account. Sign in to a Schemo Cloud server when you want 
 
 ## Sign in
 
-1. Select **Not signed in** at the bottom of the sidebar.
+1. Select **Not signed in** at the bottom of the sidebar, then choose **Sign in…**.
 2. Select **Continue in the browser**. To use your company's own server, open **Custom server** first, enter its address, and select **Apply**.
 
 {{< screenshot name="sign-in" alt="The Sign in to Schemo dialog with Continue in the browser, Continue without an account, and Custom server" >}}
 
 3. The browser opens the server's sign-in page, and Schemo shows a code. Sign in, check that the code in the browser matches the one in Schemo, and allow the sign-in.
 
-{{< screenshot name="sign-in-code" alt="The sign-in dialog waiting for confirmation, with the code MZGZ-TBFG and Open the browser again" >}}
+{{< screenshot name="sign-in-code" alt="The sign-in dialog waiting for browser confirmation, with a device code and Open the browser again" >}}
 
 Schemo continues on its own and shows **The account is connected.** If the browser did not open, select **Open the browser again**.
 
@@ -43,7 +43,7 @@ Publishing turns a collection into a documentation page on the web. It needs a p
 
 1. Open the collection and select **Share**.
 2. Choose **Access**: **Link only**, **Public** (listed in the catalogue and search engines), or **With a password**.
-3. Choose the **Environment** for the page. Its collection overrides take priority over its shared values. Schemo checks the requests and lists any secrets that will be left out.
+3. Choose one or more environments for the page. For each one, collection overrides take priority over shared values. Schemo checks the requests and lists any secrets that will be left out.
 4. Select **Publish**.
 
 {{< screenshot name="share-draft" alt="The Publish to the web popover with Access set to Link only and the Catalog local environment" >}}
@@ -54,13 +54,30 @@ The button now reads **Published**. Its popover shows the page address with a co
 
 ## Page updates {#keep-a-page-up-to-date}
 
-The page does not change when you edit the collection. Select **Publications** in the sidebar to see every published collection, what changed since the last version, the page settings, and the version history.
+Open **Publications** in the sidebar and select a collection in the header. **Summary** shows the page link, views, readers, imports, **Try it** runs, and the most opened requests. Use **7 days**, **30 days**, or **Year** to change the reporting period.
 
-{{< screenshot name="publications" alt="The Publications page with one new request not on the page and an Update to v2 button" >}}
+{{< screenshot name="publications" alt="Publications Summary for Catalog API with a views chart, most opened requests, and changes waiting to be published" >}}
 
-- Select **Update to v2** (the next version number) to publish the changes.
-- Under **Show**, choose whether the page includes the **Description** and **Examples**.
-- Under **Versions**, select **Restore** next to an earlier version to put it back on the page. The latest 20 versions are kept.
-- The menu next to the update button holds **Unpublish**, which takes the page down. The collection in Schemo stays as it is.
+Use **Changes** to review what differs from the published page. Select the update button to publish the next version.
+
+{{< screenshot name="publication-changes" alt="The Changes tab in Publications with a new request waiting to be published" >}}
+
+## Version history
+
+Under **Versions**, select **Restore** next to an earlier version to put it back on the page. The latest 20 versions are kept.
+
+{{< screenshot name="publication-versions" alt="The Versions tab showing v2 on the page and a Restore button for v1" >}}
+
+## Page settings
+
+Under **Access**, choose who can open the page and set a password if needed.
+
+{{< screenshot name="publication-access" alt="The Access tab with who can see the page and a button to copy its link" >}}
+
+Under **Page view**, choose the environments and whether to show descriptions, examples, and scripts.
+
+{{< screenshot name="publication-page-view" alt="The Page view tab with an environment picker and options for Description, Examples, and Scripts" >}}
+
+**Actions → Unpublish** takes the page down and deletes its statistics and version history. The collection stays in Schemo.
 
 See [Workspaces]({{< relref "/docs/features/workspaces" >}}) for team workspaces and [Local data]({{< relref "/support/local-data" >}}) for how local and synced data are kept.

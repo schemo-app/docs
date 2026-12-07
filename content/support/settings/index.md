@@ -57,16 +57,16 @@ Check these values when Schemo and another client get different responses from t
 | Mode | Effect |
 | --- | --- |
 | **System** | Uses `HTTP_PROXY`, `HTTPS_PROXY`, and `NO_PROXY`. Schemo shows the values it found. They are read at launch, so restart Schemo after you change them. |
-| **Manual** | Uses the proxy you enter. |
+| **Custom** | Uses the proxy you enter. |
 | **Off** | Sends every request directly and ignores the environment variables. |
 
-For **Manual**, choose `http`, `https`, or `socks5` and enter the host and port, or paste a whole address such as `http://user@proxy.example.com:3128`. Turn on **Authentication** if the proxy asks for a username and password. Under **Bypass**, add hosts that should go directly: names, masks such as `*.internal`, or subnets.
+In **Custom** mode, choose `http`, `https`, or `socks5` and enter the host and port, or paste a whole address such as `http://user@proxy.example.com:3128`. Turn on **Authentication** if the proxy asks for a username and password. Under **Bypass**, add hostnames, patterns such as `*.internal`, or subnets that should go directly.
 
 Use **Test the connection** to open a tunnel through the proxy to a destination you choose. Schemo reports the time it took, or whether the proxy asked for credentials or refused the tunnel.
 
 For a connection that fails before the API responds, follow [Diagnose TLS and proxy errors]({{< relref "/guides/fix-tls-and-proxy" >}}).
 
-{{< screenshot name="settings-proxy" alt="The Proxy page in Manual mode with the proxy address, bypass list, and a successful connection test" >}}
+{{< screenshot name="settings-proxy" alt="The Proxy page in Custom mode with the proxy address, bypass list, and a successful connection test" >}}
 
 ## Browser extension
 

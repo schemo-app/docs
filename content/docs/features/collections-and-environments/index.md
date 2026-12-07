@@ -51,7 +51,7 @@ Select an environment in the title bar to use its values. The **In use** label i
 
 ## Manage environments
 
-Drag environments in the left pane to reorder the title-bar menu. Double-click an environment's name to rename it. The **⋯** menu includes color, duplication, merging, and [file import and export]({{< relref "/docs/features/import-and-export#import-environment-variables" >}}).
+Drag environments in the left pane to reorder the title-bar menu. Use **Name** and **Color** above the table to identify an environment. The **⋯** menu contains duplication, merging, and [file import and export]({{< relref "/docs/features/import-and-export#import-environment-variables" >}}).
 
 - **Duplicate** makes a writable copy with the shared values, collection overrides, and secrets.
 - **Merge with** adds the source's variables and overrides to the destination and removes the source environment. The destination keeps its values for matching names.

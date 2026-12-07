@@ -25,6 +25,8 @@ For file input, drag the file into the dialog or choose it. For URL input, paste
 
 OpenAPI import reads parameters, supported authorization, and request bodies where the spec supplies them. Schemo resolves `$ref` entries within the spec. Bundle any external references into the document before importing. For a worked example, see [Start a collection from an OpenAPI URL]({{< relref "/guides/import-openapi" >}}).
 
+{{< screenshot name="import-openapi" alt="The OpenAPI import preview showing four requests from a URL and a new Catalog API collection as the destination" >}}
+
 ## Import destination {#choose-where-it-goes}
 
 **Where** controls where collections appear in the active workspace. Choose **New collection** to add them at the top level, or choose an existing collection or folder to nest the imported collections under it. When copying from **Another workspace**, the top-level choice is **As separate collections**. The import button shows how many requests will be added when importing a file, link, or pasted command.
